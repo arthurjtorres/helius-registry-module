@@ -11,8 +11,9 @@ services:
       - DB_PASS_JURISTIC=
     build: .
     image: helius/registry:${VERSION:-latest}
+    # Só no loopback da VM: fora dela, o acesso é pelo nginx do front (/api/registry, T24)
     ports:
-      - "${PORT_API_CADASTRO}:${PORT_API_CADASTRO}"
+      - "127.0.0.1:${PORT_API_CADASTRO}:${PORT_API_CADASTRO}"
     # Roda só a imagem: sem bind mount do código nem volume de node_modules
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT_API_CADASTRO}/health || exit 1"]
